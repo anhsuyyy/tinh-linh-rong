@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f1c">
+  <title>Tinh Linh Rồng Online — Trang Chủ & Đăng Ký Tài Khoản</title>
+  <meta name="description" content="Trang chủ chính thức Tinh Linh Rồng Online: đăng ký tài khoản miễn phí, trạng thái máy chủ trực tuyến, tải game PC & Android, cẩm nang lộ trình Lv.1 → Lv.80.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <span class="dragon-ball">★★★★</span>
+        <div>
+          <strong>TINH LINH RỒNG</strong>
+          <small>Chuẩn Cày Cuốc · Lv.1 → Lv.80</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#dang-ky">Đăng ký</a>
+        <a href="#ket-noi">Vào game</a>
+        <a href="#tinh-nang">Tính năng</a>
+        <a href="#lo-trinh">Lộ trình</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO + LIVE SERVER STATUS -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="status-pill" id="status-pill">
+          <span class="dot checking" id="status-dot"></span>
+          <span id="status-text">Đang kiểm tra trạng thái máy chủ...</span>
+        </div>
+
+        <h1>Hành Trình Chiến Binh<br><span class="accent">Tinh Linh Rồng 2D</span></h1>
+        <p class="hero-desc">
+          Khám phá <strong>83 bản đồ</strong> xuyên suốt Trái Đất, Namếc, Xayda, Hành tinh Cold &amp; Vampa.
+          Hệ cộng điểm tự do 4 chỉ số chống lạm phát, AI Đệ tử thông minh &amp; 36 Boss đa Phase rực lửa!
+        </p>
+
+        <div class="live-metrics">
+          <div class="metric-card">
+            <span class="metric-val" id="m-online">--</span>
+            <span class="metric-lbl">Đang Online</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val" id="m-accounts">--</span>
+            <span class="metric-lbl">Tài Khoản</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val" id="m-maps">83</span>
+            <span class="metric-lbl">Bản Đồ</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val" id="m-bosses">36</span>
+            <span class="metric-lbl">Boss Thế Giới</span>
+          </div>
+        </div>
+
+        <div class="endpoint-box">
+          <div class="endpoint-top">
+            <span>🔗 Địa chỉ máy chủ đang hoạt động (<b id="server-source">Tự động đồng bộ</b>):</span>
+            <button type="button" class="btn-mini" id="btn-copy-url">Sao chép link</button>
+          </div>
+          <code id="active-server-url">Đang tải địa chỉ máy chủ...</code>
+          <small>💡 Bản game mới tự động nhận địa chỉ này khi chọn <b>SV Promax</b> — bạn không cần nhập tay!</small>
+        </div>
+      </div>
+
+      <!-- REGISTRATION & PASSWORD CARD -->
+      <div class="auth-card" id="dang-ky">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-tab="register">Đăng Ký Tài Khoản</button>
+          <button type="button" class="auth-tab" data-tab="passwd">Đổi Mật Khẩu</button>
+        </div>
+
+        <!-- Form Đăng Ký -->
+        <form id="form-register" class="auth-form">
+          <div class="field">
+            <label for="reg-user">Tên tài khoản</label>
+            <input id="reg-user" type="text" minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+" autocomplete="username" placeholder="VD: songoku99 (3–20 ký tự không dấu)" required>
+          </div>
+          <div class="field">
+            <label for="reg-pass">Mật khẩu</label>
+            <input id="reg-pass" type="password" minlength="4" maxlength="32" autocomplete="new-password" placeholder="Tối thiểu 4 ký tự" required>
+          </div>
+          <div class="field">
+            <label for="reg-pass2">Nhập lại mật khẩu</label>
+            <input id="reg-pass2" type="password" minlength="4" maxlength="32" autocomplete="new-password" placeholder="Nhập lại mật khẩu xác nhận" required>
+          </div>
+          <button type="submit" class="btn-primary" id="btn-register">⚡ Tạo Tài Khoản Miễn Phí</button>
+          <div class="form-msg" id="reg-msg" hidden></div>
+          <p class="auth-note">
+            Dữ liệu nhân vật được <strong>đồng bộ đám mây tự động 100%</strong> giữa cả Máy chủ PC và Máy chủ Cloud.
+          </p>
+        </form>
+
+        <!-- Form Đổi Mật Khẩu -->
+        <form id="form-passwd" class="auth-form" hidden>
+          <div class="field">
+            <label for="pw-user">Tên tài khoản</label>
+            <input id="pw-user" type="text" required placeholder="Nhập tài khoản của bạn">
+          </div>
+          <div class="field">
+            <label for="pw-old">Mật khẩu hiện tại</label>
+            <input id="pw-old" type="password" required placeholder="Nhập mật khẩu cũ">
+          </div>
+          <div class="field">
+            <label for="pw-new">Mật khẩu mới</label>
+            <input id="pw-new" type="password" minlength="4" maxlength="32" required placeholder="Mật khẩu mới (4–32 ký tự)">
+          </div>
+          <button type="submit" class="btn-primary" id="btn-passwd">🔒 Cập Nhật Mật Khẩu</button>
+          <div class="form-msg" id="pw-msg" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- HƯỚNG DẪN VÀO GAME 1 CHẠM -->
+    <section class="section" id="ket-noi">
+      <div class="section-head">
+        <h2>Cách Vào Game Không Cần Dán Link</h2>
+        <p>Tự động kết nối tới máy chủ đang bật dù Admin chạy trên PC hay Cloud</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Đăng ký trên Trang chủ</h3>
+          <p>Tạo tài khoản ngay ở khung phía trên trong 5 giây, không cần kích hoạt email hay mã xác nhận rườm rà.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Mở Game &amp; Chọn <code>SV Promax</code></h3>
+          <p>Trên PC hoặc điện thoại Android (<code>TLR_Online.apk</code> ~545 MB đủ sẵn hình ảnh), bấm chọn máy chủ <strong>SV Promax</strong> (hoặc nút <strong>Tự động</strong>).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Chọn Hành Tinh &amp; Chiến!</h3>
+          <p>Đăng nhập tài khoản vừa tạo, chọn <strong>Trái Đất · Namếc · Xayda</strong> và bắt đầu hành trình chinh phục 80 cấp độ!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TÍNH NĂNG ĐẶC SẮC CHUẨN GDD -->
+    <section class="section" id="tinh-nang">
+      <div class="section-head">
+        <h2>Hệ Thống Gameplay Chuẩn GDD</h2>
+        <p>Thiết kế cân bằng dài hạn, chống lạm phát chỉ số, giữ trọn cảm giác cày cuốc kinh điển</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="f-icon">🌍</div>
+          <h3>83 Bản Đồ &amp; Phó Bản Đặc Sắc</h3>
+          <p>Chuỗi 35+ nhiệm vụ dẫn dắt qua Chiến trường Fide, Thành phố Tương Lai, Phó bản <strong>Doanh Trại Độc Nhãn (7 phòng)</strong>, <strong>Hành tinh Cold</strong> (debuff lạnh <code>-50%</code>), Kanassa &amp; Vampa.</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon">🔥</div>
+          <h3>Cộng Điểm 4 Chỉ Số &amp; 28 Kỹ Năng</h3>
+          <p>Mỗi cấp tự tăng <code>+1 điểm</code> toàn diện và nhận <code>+10 điểm tự do</code> phân bổ vào <strong>HP (+400) · KI (+400) · Sức đánh (+20) · Chí mạng (+0.1%)</strong>. Giới hạn trần <code>%</code> Cải trang/Biến hình chống ngáo dame.</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon">👦</div>
+          <h3>Đệ Tử Thường &amp; Đệ Tử Ưu Tú</h3>
+          <p>Săn Super Broly thu phục Đệ tử (<code>+100%</code> Hợp thể) hoặc Boss Broly Vampa mở <strong>Đệ tử Ưu Tú (<code>+120%</code> Hợp thể)</strong>. AI chuẩn bắn chưởng <code>500px</code>, dịch chuyển săn cả quái bay &amp; nổi giận trả thù cho Sư phụ!</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon">⚒️</div>
+          <h3>Đập Đồ Thầy Bói Baba (#10)</h3>
+          <p>Cường hóa <strong><code>[+1] → [+7]</code></strong> (<code>+8%/cấp</code> chỉ số gốc, dùng Đá bảo vệ không rớt cấp, không nổ đồ), <strong>Linh Hồn Hóa <code>1 → 5 sao</code></strong> khảm 7 Linh Hồn Rồng &amp; 5 ô Đá Ngũ Sắc độc lập.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BẢNG LỘ TRÌNH CẤP ĐỘ -->
+    <section class="section" id="lo-trinh">
+      <div class="section-head">
+        <h2>Lộ Trình Sức Mạnh (Lv.1 → Lv.80 MAX)</h2>
+        <p>Luật chênh lệch <code>ΔLv ±5</code> thưởng tối ưu TNSM khi luyện đúng vùng bản đồ</p>
+      </div>
+      <div class="table-wrap">
+        <table class="roadmap-table">
+          <thead>
+            <tr>
+              <th>Mốc Cấp Độ</th>
+              <th>Tổng Sức Mạnh</th>
+              <th>Điểm Tự Do</th>
+              <th>Khu Vực Luyện Cấp Chính</th>
+              <th>HP Quái Chuẩn</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="lv-badge">Lv.1 – 15</span></td>
+              <td>10 Triệu</td>
+              <td>150 điểm</td>
+              <td>3 Hành tinh khởi đầu &amp; Tháp Karin</td>
+              <td>300 → 4.500 HP</td>
+            </tr>
+            <tr>
+              <td><span class="lv-badge">Lv.16 – 30</span></td>
+              <td>300 Triệu</td>
+              <td>300 điểm</td>
+              <td>Chiến trường Namek &amp; Đại Đế Fide (3 Phase)</td>
+              <td>5.500 → 20.000 HP</td>
+            </tr>
+            <tr>
+              <td><span class="lv-badge">Lv.31 – 50</span></td>
+              <td>15 Tỷ</td>
+              <td>500 điểm</td>
+              <td>Thành phố, Sa mạc Manta &amp; Võ Đài Xên</td>
+              <td>23.000 → 75.000 HP</td>
+            </tr>
+            <tr>
+              <td><span class="lv-badge">Lv.51 – 65</span></td>
+              <td>38 Tỷ</td>
+              <td>650 điểm</td>
+              <td>Vực U Linh, Doanh Trại Độc Nhãn &amp; Hành Tinh Cold</td>
+              <td>85.000 → 200.000 HP</td>
+            </tr>
+            <tr>
+              <td><span class="lv-badge max">Lv.66 – 80 MAX</span></td>
+              <td>80 Tỷ</td>
+              <td>800 điểm</td>
+              <td>Endgame Hành tinh Kanassa &amp; Vampa (Broly Vampa)</td>
+              <td>220.000 → 500.000 HP</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 <strong>Tinh Linh Rồng Online</strong> · Máy chủ tự động đồng bộ PC &amp; Cloud.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
